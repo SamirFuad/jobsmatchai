@@ -29,6 +29,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY package.json ./
 COPY src/ ./src/
 COPY frontend/ ./frontend/
+COPY data/ ./data/
 
 # Create directories for persistent data
 RUN mkdir -p /app/data /app/uploads

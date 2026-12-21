@@ -4,7 +4,8 @@ npm-debug.log
 smart_jobs.db
 smart_jobs.db-shm
 smart_jobs.db-wal
-data/
+data/*
+!data/skills_database.json
 uploads/
 venv/
 _archive_python/

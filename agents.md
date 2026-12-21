@@ -20,7 +20,7 @@
 
 ---
 
-## 📍 Current State (Last Updated: 2026-04-27)
+## 📍 Current State (Last Updated: 2026-12-21)
 ### 🟢 Completed Features
 1. **Node.js Migration:** Python/FastAPI backend was fully rewritten in Node.js.
 2. **Role-based Architecture:** Middleware, DB, and frontend were upgraded to handle 3 distinct roles. 
@@ -39,7 +39,9 @@
 14. **Role-based Restrictions:** Searchers cannot access Candidates, Find Talent, or Best Candidates features.
 
 ### 🟡 Current Focus / In-Progress
-- All 4 requested features are complete and verified.
+- The mobile/PWA experiment was removed before commit.
+- The signed-in user's avatar/name now acts as a single link to the Profile page.
+- Render free demo deployment is prepared via `render.yaml`; its SQLite data is intentionally disposable because Render free storage is ephemeral.
 - Awaiting the next set of user directives.
 
 ### 🔴 Known Issues / Blockers
@@ -115,4 +117,26 @@
 - **Verified:** Browser subagent confirmed: employer type selector works, job badges render correctly, Find Talent page loads, searcher nav correctly hides employer-only links.
 **Next Steps for incoming Agent:**
 - All 4 user-requested features are done. Await new user directives.
+
+### Agent Session: 2026-12-21 (Codex)
+**Tasks Completed:**
+- Removed the uncommitted mobile/PWA experiment, including its download page, static files, server route, and test script.
+- Kept the requested desktop behavior only: clicking the signed-in user's avatar or name opens the Profile page.
+**Next Steps for incoming Agent:**
+- Await user directives.
+
+### Agent Session: 2026-12-21 (Codex — Deployment Review)
+**Tasks Completed:**
+- Reviewed the current Fly configuration and hosting options. The Node/SQLite application requires persistent storage for `smart_jobs.db`.
+- Recommended Oracle Cloud Always Free VM (with backups) or self-hosting with Cloudflare Tunnel; do not deploy SQLite data on a free Render or Koyeb web service.
+**Next Steps for incoming Agent:**
+- If the user selects a deployment path, prepare the corresponding production configuration and guide the account-side setup.
+
+### Agent Session: 2026-12-21 (Codex — Render Demo Setup)
+**Tasks Completed:**
+- Added a Render Blueprint for a free Docker web service with `/health` checks and a generated production JWT secret.
+- Included the curated `data/skills_database.json` in Git and the Docker build so matching works in the deployed demo.
+- Confirmed JavaScript syntax and whitespace checks. Docker Desktop was not running locally, so the image build could not be verified on this machine.
+**Next Steps for incoming Agent:**
+- Push the Render setup, then create a Blueprint in Render from the GitHub repository. Remind the user that SQLite demo data is erased when a free service restarts or sleeps.
 
