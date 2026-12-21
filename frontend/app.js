@@ -1677,11 +1677,8 @@ function initProfile() {
     });
     $('#avatar-file-input')?.addEventListener('change', handleAvatarUpload);
 
-    // Clicking user avatar/name in navbar goes to profile
-    $('#user-avatar')?.addEventListener('click', () => {
-        if (currentUser) navigateTo('profile');
-    });
-    $('#user-name')?.addEventListener('click', () => {
+    // Clicking the signed-in user's identity opens their profile.
+    $('#user-profile-link')?.addEventListener('click', () => {
         if (currentUser) navigateTo('profile');
     });
 }

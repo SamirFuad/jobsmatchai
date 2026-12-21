@@ -83,6 +83,34 @@ body {
     min-height: 100vh;
 }
 
+/* Clickable account identity in the top navigation */
+.user-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+    user-select: none;
+}
+
+.user-profile-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.user-profile-link:hover .user-name {
+    color: #ffffff;
+}
+
+.user-profile-link:hover .user-avatar {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.user-profile-link:active {
+    transform: scale(0.97);
+}
+
 /* --- Animated Background --- */
 .bg-grid {
     position: fixed;
