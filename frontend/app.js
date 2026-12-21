@@ -65,7 +65,8 @@ function initNavigation() {
     const navLinks = $('#nav-links');
     if (hamburger) {
         hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
+            const isOpen = navLinks.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', String(isOpen));
         });
     }
 
@@ -91,6 +92,7 @@ function navigateTo(page) {
     $(`#page-${page}`)?.classList.add('active');
 
     $('#nav-links')?.classList.remove('open');
+    $('#hamburger')?.setAttribute('aria-expanded', 'false');
 
     // Update mobile tab bar
     $$('.tab-item').forEach(t => t.classList.remove('active'));

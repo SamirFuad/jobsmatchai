@@ -1,3 +1,6 @@
+/* Hallmark · checked: 2026-12-21 · genre: modern-minimal · scope: app screen · v2.0.0
+ * direction: oceanic luxury with playful precision · built: the project · redesign: restyle
+ * critique: the original monochrome interface had weak hierarchy and inconsistent feedback states. */
 /* ============================================
    JobsMatch AI — Design System & Styles
    Grey / Black / White Monochrome Theme
@@ -7,38 +10,38 @@
 /* --- CSS Variables / Design Tokens --- */
 :root {
     /* Colors — Monochrome Grey/Black/White */
-    --bg-primary: #0d0d0d;
-    --bg-secondary: #141414;
-    --bg-card: #1a1a1a;
-    --bg-card-hover: #222222;
-    --bg-elevated: #252525;
-    --bg-input: #111111;
+    --bg-primary: #061820;
+    --bg-secondary: #09232d;
+    --bg-card: #0d2c37;
+    --bg-card-hover: #123a46;
+    --bg-elevated: #154653;
+    --bg-input: #08232d;
 
-    --text-primary: #f5f5f5;
-    --text-secondary: #a0a0a0;
-    --text-muted: #666666;
+    --text-primary: #effcf9;
+    --text-secondary: #b7d5d6;
+    --text-muted: #82a8ac;
 
-    --accent-primary: #ffffff;
-    --accent-secondary: #cccccc;
-    --accent-tertiary: #999999;
-    --accent-gradient: linear-gradient(135deg, #ffffff, #b0b0b0);
-    --accent-gradient-h: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+    --accent-primary: #48d7c4;
+    --accent-secondary: #9aeddc;
+    --accent-tertiary: #197e92;
+    --accent-gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    --accent-gradient-h: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
 
-    --success: #4ade80;
-    --warning: #fbbf24;
-    --error: #f87171;
-    --info: #93c5fd;
+    --success: #79e0a9;
+    --warning: #f6c76e;
+    --error: #ff9b91;
+    --info: #82d5ed;
 
-    --border: #2a2a2a;
-    --border-hover: #404040;
-    --border-accent: rgba(255, 255, 255, 0.15);
+    --border: #25515b;
+    --border-hover: #4d8c94;
+    --border-accent: rgba(72, 215, 196, 0.32);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
-    --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
-    --shadow-glow: 0 0 30px rgba(255, 255, 255, 0.04);
-    --shadow-glow-lg: 0 0 60px rgba(255, 255, 255, 0.06);
+    --shadow-sm: 0 2px 6px rgba(1, 13, 19, 0.22);
+    --shadow-md: 0 12px 28px rgba(1, 13, 19, 0.25);
+    --shadow-lg: 0 24px 60px rgba(1, 13, 19, 0.36);
+    --shadow-glow: 0 18px 38px rgba(12, 109, 122, 0.18);
+    --shadow-glow-lg: 0 30px 80px rgba(12, 109, 122, 0.22);
 
     /* Typography */
     --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -72,6 +75,7 @@ html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
 }
 
 body {
@@ -79,7 +83,7 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
 }
 
@@ -2640,6 +2644,357 @@ body {
     }
 }
 
+/* Final surface pass: kept last so feature-specific styles inherit the system. */
+.btn-contact-primary {
+    color: var(--bg-primary);
+    background: var(--accent-primary);
+}
+
+.btn-contact-primary:hover {
+    color: var(--bg-primary);
+    background: var(--accent-secondary);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-contact-email,
+.btn-view-profile {
+    border-color: var(--border);
+}
+
+.btn-contact-email:hover,
+.btn-view-profile:hover {
+    border-color: var(--border-hover);
+    color: var(--accent-secondary);
+}
+
+.job-card-meta span,
+.candidate-meta span,
+.cp-meta-item {
+    color: var(--text-secondary);
+}
+
+.match-score,
+.bc-score,
+.talent-score {
+    color: var(--accent-secondary);
+}
+
+.notif-bell:hover,
+.user-profile-link:hover {
+    background: rgba(72, 215, 196, 0.1);
+}
+
+.user-profile-link:hover .user-name {
+    color: var(--accent-secondary);
+}
+
+.modal-close:hover {
+    color: var(--accent-secondary);
+    background: rgba(72, 215, 196, 0.1);
+}
+
+.empty-state,
+.no-results,
+.notice-card {
+    border-color: var(--border);
+    background: var(--bg-card);
+}
+
+/* Oceanic product-shell refinement */
+::selection {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+* {
+    scrollbar-color: var(--border-hover) var(--bg-secondary);
+}
+
+button, a, input, select, textarea, [tabindex]:not([tabindex="-1"]) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-secondary);
+    outline-offset: 3px;
+}
+
+.navbar {
+    background: rgba(6, 24, 32, 0.9);
+    border-bottom-color: var(--border);
+    box-shadow: 0 10px 30px rgba(1, 13, 19, 0.18);
+    backdrop-filter: blur(16px);
+}
+
+.nav-logo {
+    letter-spacing: -0.03em;
+}
+
+.logo-ai,
+.gradient-text {
+    color: var(--accent-primary);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.nav-link {
+    border-radius: var(--radius-full);
+    padding: 8px 12px;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    color: var(--accent-secondary);
+    background: rgba(72, 215, 196, 0.1);
+}
+
+.btn {
+    min-height: 42px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-primary,
+.btn-success,
+.btn-apply {
+    color: var(--bg-primary);
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    box-shadow: 0 8px 18px rgba(72, 215, 196, 0.16);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+.btn-apply:hover {
+    color: var(--bg-primary);
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(72, 215, 196, 0.22);
+}
+
+.btn-outline,
+.btn-ghost {
+    border-color: var(--border);
+}
+
+.btn-outline:hover,
+.btn-ghost:hover {
+    color: var(--accent-secondary);
+    border-color: var(--border-hover);
+    background: rgba(72, 215, 196, 0.08);
+}
+
+.hero {
+    gap: clamp(32px, 6vw, 88px);
+    padding: clamp(40px, 7vw, 92px) 0;
+}
+
+.hero-badge {
+    color: var(--accent-secondary);
+    background: rgba(72, 215, 196, 0.09);
+    border-color: rgba(72, 215, 196, 0.25);
+    font-weight: 700;
+}
+
+.hero-title {
+    max-width: 11ch;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    text-wrap: balance;
+}
+
+.hero-subtitle {
+    max-width: 58ch;
+    color: var(--text-secondary);
+}
+
+.hero-stats {
+    gap: 12px;
+}
+
+.stat {
+    min-width: 112px;
+    padding: 14px 16px;
+    background: rgba(13, 44, 55, 0.72);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.stat-number {
+    color: var(--accent-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-visual {
+    min-height: 330px;
+    background: radial-gradient(circle at 45% 40%, rgba(72, 215, 196, 0.18), transparent 26%), radial-gradient(circle at 76% 70%, rgba(25, 126, 146, 0.25), transparent 38%);
+    border: 1px solid rgba(72, 215, 196, 0.18);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.floating-card {
+    background: rgba(9, 35, 45, 0.94);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.fc-icon,
+.feature-mark {
+    color: var(--accent-secondary);
+    font-family: var(--font-family);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.features-section {
+    margin-top: 40px;
+}
+
+.section-title,
+.page-header h1 {
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.feature-card,
+.job-card,
+.talent-card,
+.bc-card {
+    background: var(--bg-card);
+    border-color: var(--border);
+    box-shadow: none;
+    color: var(--text-primary);
+}
+
+.feature-card:hover,
+.job-card:hover,
+.talent-card:hover,
+.bc-card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+.feature-card::before {
+    background: linear-gradient(130deg, rgba(72, 215, 196, 0.12), transparent 62%);
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-sm);
+    background: rgba(72, 215, 196, 0.08);
+    font-size: 14px;
+}
+
+.modal {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-hover);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.cp-contact-section textarea {
+    min-height: 44px;
+    background: var(--bg-input);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus,
+.cp-contact-section textarea:focus {
+    border-color: var(--accent-primary);
+    outline: 3px solid var(--accent-secondary);
+    outline-offset: 2px;
+}
+
+.role-option,
+.etype-option {
+    border-color: var(--border);
+    background: var(--bg-input);
+}
+
+.role-option:hover,
+.etype-option:hover,
+.role-option.selected,
+.etype-option.selected {
+    border-color: var(--accent-primary);
+    background: rgba(72, 215, 196, 0.1);
+}
+
+.skill-tag,
+.job-card-badge,
+.user-role-badge {
+    color: var(--accent-secondary);
+    background: rgba(72, 215, 196, 0.09);
+    border-color: rgba(72, 215, 196, 0.2);
+}
+
+.toast {
+    background: var(--bg-elevated);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        backdrop-filter: none;
+    }
+
+    .nav-links {
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        padding: 12px;
+        gap: 4px;
+    }
+
+    .nav-link,
+    .btn,
+    .user-profile-link {
+        min-height: 44px;
+    }
+
+    .hero {
+        padding-top: 32px;
+    }
+
+    .hero-title {
+        max-width: 13ch;
+    }
+
+    .hero-visual {
+        min-height: 230px;
+    }
+
+    .feature-card:hover,
+    .job-card:hover,
+    .talent-card:hover,
+    .bc-card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 @media (max-width: 480px) {
     .features-grid {
         grid-template-columns: 1fr;
@@ -3295,4 +3650,61 @@ body {
     .cp-contact-actions {
         flex-direction: column;
     }
+}
+
+/* Final surface pass: kept last so feature-specific styles inherit the system. */
+.btn-contact-primary {
+    color: var(--bg-primary);
+    background: var(--accent-primary);
+}
+
+.btn-contact-primary:hover {
+    color: var(--bg-primary);
+    background: var(--accent-secondary);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-contact-email,
+.btn-view-profile {
+    border-color: var(--border);
+}
+
+.btn-contact-email:hover,
+.btn-view-profile:hover {
+    border-color: var(--border-hover);
+    color: var(--accent-secondary);
+}
+
+.job-card-meta span,
+.candidate-meta span,
+.cp-meta-item {
+    color: var(--text-secondary);
+}
+
+.match-score,
+.bc-score,
+.talent-score {
+    color: var(--accent-secondary);
+}
+
+.notif-bell:hover,
+.user-profile-link:hover {
+    background: rgba(72, 215, 196, 0.1);
+}
+
+.user-profile-link:hover .user-name {
+    color: var(--accent-secondary);
+}
+
+.modal-close:hover {
+    color: var(--accent-secondary);
+    background: rgba(72, 215, 196, 0.1);
+}
+
+.empty-state,
+.no-results,
+.notice-card {
+    border-color: var(--border);
+    background: var(--bg-card);
+    color: var(--text-primary);
 }

@@ -42,6 +42,7 @@
 - The mobile/PWA experiment was removed before commit.
 - The signed-in user's avatar/name now acts as a single link to the Profile page.
 - Render free demo deployment is prepared via `render.yaml`; its SQLite data is intentionally disposable because Render free storage is ephemeral.
+- An uncommitted oceanic luxury/playful UI restyle is in progress in `frontend/styles.css`, `frontend/index.html`, and `frontend/app.js`.
 - Awaiting the next set of user directives.
 
 ### 🔴 Known Issues / Blockers
@@ -139,4 +140,16 @@
 - Confirmed JavaScript syntax and whitespace checks. Docker Desktop was not running locally, so the image build could not be verified on this machine.
 **Next Steps for incoming Agent:**
 - Push the Render setup, then create a Blueprint in Render from the GitHub repository. Remind the user that SQLite demo data is erased when a free service restarts or sleeps.
+
+### Agent Session: 2026-12-21 (Codex — UI/UX Restyle)
+**Tasks Completed:**
+- Used the requested Hallmark, UI/UX Pro Max, and Impeccable guidance with supplied DEV and Dribbble inspiration as references.
+- Applied an oceanic luxury/playful token system, stronger navigation/action hierarchy, clear keyboard focus, reduced-motion support, responsive touch sizing, and an accessible hamburger expanded state.
+- Replaced decorative homepage workflow emojis with restrained numeric/letter markers.
+**Verification / Remaining Work:**
+- `node --check frontend/app.js` and `git diff --check` pass.
+- Local server starts successfully. Browser visual verification was blocked by the current automation tab not navigating to localhost.
+- Hallmark lint exposes a pre-existing large backlog in the legacy stylesheet (hard-coded colors, emoji-based icons, `transition: all`, and label casing). A full zero-finding sweep is a follow-up refactor, not completed in this pass.
+**Next Steps for incoming Agent:**
+- Review the restyle in a browser, then commit/push if approved. Do not claim a clean Hallmark lint until the legacy violations are remediated.
 
